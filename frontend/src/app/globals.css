@@ -1,0 +1,365 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════════
+   Cansolve: Crystalline Flow - Global Vibe Stylesheet
+   ═══════════════════════════════════════════════════════════
+   Philosophy: Light, Glass, Breathing Energy.
+   Goal: Make users feel like they're interacting with light, not pixels.
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  --electric-blue: #3B82F6;
+  --foreground: #0F172A; /* slate-900 */
+}
+
+body {
+  color: var(--foreground);
+  background: linear-gradient(to bottom right, #F8FAFC, #F1F5F9);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  min-height: 100vh;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Crystalline Glass Material System
+   ═══════════════════════════════════════════════════════════ */
+@layer components {
+  /* Primary Glass Panel - The Core Material */
+  .glass-panel {
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 
+      0 25px 50px -12px rgba(0, 0, 0, 0.05),
+      0 0 0 1px rgba(148, 163, 184, 0.1);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .glass-panel:hover {
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: 
+      0 25px 50px -12px rgba(0, 0, 0, 0.08),
+      0 0 60px -15px rgba(59, 130, 246, 0.15);
+  }
+
+  /* Active/Drag State - Electric Blue Glow */
+  .glass-panel-active {
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    box-shadow: 
+      0 25px 50px -12px rgba(0, 0, 0, 0.08),
+      0 0 40px -10px rgba(59, 130, 246, 0.5),
+      inset 0 0 60px -20px rgba(59, 130, 246, 0.1);
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  /* Thought Energy Orb (AI Processing Indicator) */
+  .thought-orb {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.4) 0%, rgba(59, 130, 246, 0) 70%);
+    filter: blur(8px);
+    animation: pulse-orb 2s ease-in-out infinite;
+  }
+
+  .thought-orb::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(59, 130, 246, 0.6);
+    filter: blur(4px);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Typography System
+   ═══════════════════════════════════════════════════════════ */
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-slate-900 antialiased;
+    letter-spacing: -0.02em;
+    font-weight: 300;
+  }
+
+  p, span {
+    @apply text-slate-500 antialiased;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Animation Keyframes
+   ═══════════════════════════════════════════════════════════ */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Breathing Glow - Idle State (ENHANCED - More Visible) */
+  @keyframes breathe-idle {
+    0%, 100% {
+      box-shadow: 
+        0 25px 50px -12px rgba(0, 0, 0, 0.05),
+        0 0 0 1px rgba(148, 163, 184, 0.15),
+        0 0 60px 0px rgba(59, 130, 246, 0.4);
+    }
+    50% {
+      box-shadow: 
+        0 25px 50px -12px rgba(0, 0, 0, 0.08),
+        0 0 0 1px rgba(148, 163, 184, 0.2),
+        0 0 80px 5px rgba(59, 130, 246, 0.55);
+    }
+  }
+
+  .animate-breathe-idle {
+    animation: breathe-idle 4s ease-in-out infinite;
+  }
+
+  /* Edge Flow - 边缘流动光效 (效果A - ENHANCED) */
+  @keyframes edge-flow {
+    0% {
+      background-position: 0% 50%;
+    }
+    100% {
+      background-position: 200% 50%;
+    }
+  }
+
+  .animate-edge-flow {
+    position: relative;
+  }
+
+  .animate-edge-flow::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: inherit;
+    padding: 3px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      transparent 20%,
+      rgba(59, 130, 246, 0.3) 35%,
+      rgba(59, 130, 246, 0.7) 50%,
+      rgba(59, 130, 246, 0.3) 65%,
+      transparent 80%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    -webkit-mask: 
+      linear-gradient(#fff 0 0) content-box, 
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: edge-flow 5s linear infinite;
+    pointer-events: none;
+    filter: blur(1px);
+  }
+
+  /* Fallback for browsers without mask support */
+  @supports not (mask-composite: exclude) {
+    .animate-edge-flow::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      border: 2px solid transparent;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        transparent 20%,
+        rgba(59, 130, 246, 0.5) 40%,
+        rgba(59, 130, 246, 0.8) 50%,
+        rgba(59, 130, 246, 0.5) 60%,
+        transparent 80%,
+        transparent 100%
+      ) border-box;
+      background-size: 200% 100%;
+      -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: edge-flow 5s linear infinite;
+      pointer-events: none;
+    }
+  }
+
+  /* Inner Gradient Wave - 内部渐变波动 (效果C - ENHANCED) */
+  @keyframes gradient-wave {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  .animate-gradient-wave {
+    background: 
+      linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.65) 0%,
+        rgba(219, 234, 254, 0.75) 20%,
+        rgba(191, 219, 254, 0.8) 40%,
+        rgba(219, 234, 254, 0.75) 60%,
+        rgba(255, 255, 255, 0.65) 80%,
+        rgba(255, 255, 255, 0.65) 100%
+      );
+    background-size: 300% 300%;
+    animation: gradient-wave 8s ease-in-out infinite;
+  }
+
+  /* Pulse Glow - Active State */
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 
+        0 25px 50px -12px rgba(0, 0, 0, 0.08),
+        0 0 40px -10px rgba(59, 130, 246, 0.5),
+        inset 0 0 60px -20px rgba(59, 130, 246, 0.15);
+    }
+    50% {
+      box-shadow: 
+        0 25px 50px -12px rgba(0, 0, 0, 0.1),
+        0 0 80px 0px rgba(59, 130, 246, 0.7),
+        inset 0 0 80px -15px rgba(59, 130, 246, 0.2);
+    }
+  }
+
+  /* Thought Orb Pulse */
+  @keyframes pulse-orb {
+    0%, 100% {
+      transform: scale(1);
+      opacity: 0.8;
+    }
+    50% {
+      transform: scale(1.2);
+      opacity: 1;
+    }
+  }
+
+  /* Floating Particles */
+  @keyframes float-particle {
+    0%, 100% {
+      transform: translateY(0) translateX(0);
+      opacity: 0.3;
+    }
+    50% {
+      transform: translateY(-20px) translateX(10px);
+      opacity: 0.6;
+    }
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     Phase 2.3: Chart Breathing Animation
+     ═══════════════════════════════════════════════════════════ */
+  @keyframes chart-breathe-glow {
+    0%, 100% {
+      box-shadow:
+        0 4px 20px -4px rgba(59, 130, 246, 0.08),
+        0 0 0 1px rgba(255, 255, 255, 0.4);
+    }
+    50% {
+      box-shadow:
+        0 8px 30px -4px rgba(59, 130, 246, 0.18),
+        0 0 0 1px rgba(59, 130, 246, 0.15);
+    }
+  }
+
+  .chart-breathe {
+    animation: chart-breathe-glow 4s ease-in-out infinite;
+  }
+
+  /* Report fade-in */
+  @keyframes report-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .report-reveal {
+    animation: report-reveal 0.6s ease-out forwards;
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     Login Page Animations
+     ═══════════════════════════════════════════════════════════ */
+
+  /* Login Card Glow - 入场后光晕渐亮 */
+  @keyframes login-card-glow {
+    0% {
+      box-shadow: none;
+      opacity: 0;
+    }
+    100% {
+      box-shadow:
+        0 0 60px -10px rgba(59, 130, 246, 0.15),
+        0 0 120px -20px rgba(59, 130, 246, 0.08);
+      opacity: 1;
+    }
+  }
+
+  .login-card-glow {
+    animation: login-card-glow 1.5s ease-out 0.8s forwards;
+    opacity: 0;
+  }
+
+  /* Float Ambient - 背景光球慢速漂移 */
+  @keyframes float-ambient {
+    0%, 100% {
+      transform: translate(0, 0) scale(1);
+    }
+    25% {
+      transform: translate(30px, -20px) scale(1.05);
+    }
+    50% {
+      transform: translate(-20px, 15px) scale(0.95);
+    }
+    75% {
+      transform: translate(15px, 25px) scale(1.02);
+    }
+  }
+
+  .animate-float-ambient {
+    animation: float-ambient 25s ease-in-out infinite;
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     Admin Dashboard: Jarvis Breathe Animation
+     ═══════════════════════════════════════════════════════════ */
+  @keyframes jarvis-breathe {
+    0%, 100% {
+      box-shadow:
+        0 4px 24px -4px rgba(59, 130, 246, 0.15),
+        0 0 0 1px rgba(59, 130, 246, 0.1),
+        inset 0 0 30px -10px rgba(59, 130, 246, 0.08);
+    }
+    50% {
+      box-shadow:
+        0 8px 40px -4px rgba(59, 130, 246, 0.3),
+        0 0 0 1px rgba(59, 130, 246, 0.2),
+        inset 0 0 50px -10px rgba(59, 130, 246, 0.15);
+    }
+  }
+
+  .jarvis-breathe {
+    animation: jarvis-breathe 4s ease-in-out infinite;
+  }
+}

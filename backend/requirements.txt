@@ -1,0 +1,33 @@
+# Core API
+fastapi
+uvicorn[standard]
+python-multipart
+httpx
+python-dotenv
+loguru
+
+# AI / LLM
+openai  # For DeepSeek API integration
+
+# Data Processing
+pandas
+numpy
+scipy
+
+# Office Automation (Crucial for China)
+openpyxl
+python-docx
+xlrd
+
+# Visualization
+matplotlib
+seaborn
+plotly
+
+# Chinese NLP
+jieba
+
+# Advanced Analysis
+statsmodels
+scikit-learn
+networkx

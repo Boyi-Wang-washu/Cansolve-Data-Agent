@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import axios from 'axios';
 
-const BACKEND_URL = 'http://localhost:8001';
+const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL || '';
 
 // ====================================================================
 // Types

@@ -18,7 +18,7 @@ interface UploadResponse {
   file_path: string;
 }
 
-const BACKEND_URL = 'http://localhost:8001';
+const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL || '';
 
 /**
  * Generate a simple UUID v4

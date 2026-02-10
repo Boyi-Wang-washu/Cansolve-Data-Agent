@@ -14,7 +14,7 @@ import ChatInterface from '@/components/vibe/ChatInterface';
 import AnalysisResultPanel from '@/components/vibe/AnalysisResultPanel';
 import type { AnalysisResult } from '@/components/vibe/AnalysisResultPanel';
 
-const BACKEND_URL = 'http://localhost:8001';
+const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL || '';
 
 type AppState = 'upload' | 'analysis';
 

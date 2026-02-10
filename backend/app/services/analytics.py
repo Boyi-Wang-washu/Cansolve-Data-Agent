@@ -15,8 +15,10 @@ from typing import Dict, Any, Optional, List
 from pathlib import Path
 
 
-# Database path (relative to backend/)
-DB_PATH = Path(__file__).parent.parent.parent / "analytics.db"
+# Database path (uses /app/data/ in Docker for volume persistence)
+_data_dir = Path(__file__).parent.parent.parent / "data"
+_data_dir.mkdir(exist_ok=True)
+DB_PATH = _data_dir / "analytics.db"
 
 
 class AnalyticsService:

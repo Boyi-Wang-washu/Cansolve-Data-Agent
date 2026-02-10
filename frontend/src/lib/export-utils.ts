@@ -14,7 +14,8 @@ function trackExport(format: string) {
   try {
     const stored = localStorage.getItem('cansolve_auth');
     const email = stored ? JSON.parse(stored).email : undefined;
-    fetch('http://localhost:8001/api/admin/track-export', {
+    const apiBase = process.env.NEXT_PUBLIC_API_URL || '';
+    fetch(`${apiBase}/api/admin/track-export`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ export_format: format, user_email: email }),

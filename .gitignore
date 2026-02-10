@@ -17,6 +17,7 @@ build/
 *.egg
 
 # Runtime data
+backend/data/
 backend/analytics.db
 backend/analytics.db-shm
 backend/analytics.db-wal
